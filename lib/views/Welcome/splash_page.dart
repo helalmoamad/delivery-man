@@ -10,6 +10,7 @@ import 'package:delivery_man_app/message_error_log/PagesMonitor.dart';
 import 'package:delivery_man_app/message_error_log/device_info_util.dart';
 import 'package:delivery_man_app/shared/global_functions/global_functions.dart';
 import 'package:delivery_man_app/shared/global_functions/push_notification_service.dart';
+import 'package:delivery_man_app/shared/version_update/version_update.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
@@ -30,15 +31,8 @@ class _SplashPageState extends State<SplashPage> {
   bool selected = false;
   @override
   void initState() {
-    Timer(const Duration(seconds: 3), () {
-      checkAndNavigationCallingPage(
-        context,
-        fromTerminated: true,
-        whereToNavigationAfterCheck: () {
-          goToHomeScreen();
-        },
-      );
-    });
+    super.initState();
+    _start();
     PagesMonitor.addPageToList(page: "SplashPage");
     FlutterError.onError = (details) async {
       FlutterError.presentError(details);
@@ -51,6 +45,21 @@ class _SplashPageState extends State<SplashPage> {
       await Sentry.captureException(details.exception,
           stackTrace: details.stack);
     };
+  }
+
+  Future<void> _start() async {
+    await Future.wait([
+      Future.delayed(const Duration(seconds: 3)),
+      VersionUpdate.checkOnSplash(), // never completes when mandatory
+    ]);
+    if (!mounted) return;
+    checkAndNavigationCallingPage(
+      context,
+      fromTerminated: true,
+      whereToNavigationAfterCheck: () {
+        goToHomeScreen();
+      },
+    );
   }
 
   goToHomeScreen() {

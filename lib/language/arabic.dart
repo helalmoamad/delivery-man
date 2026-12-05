@@ -206,5 +206,12 @@ const Map<String, String> ar = {
   'phone number or otp is incorrect.': 'رقم الهاتف أو رمز التحقق غير صحيح.',
   'Confirming...': 'جار التأكيد...',
   "Note_should_not_be_empty": "الرجاء إدخال سبب إلغاء الإسناد أولا",
-  "Error": "خطأ"
+  "Error": "خطأ",
+  'new_update_available': 'تحديث جديد متاح',
+  'newer_version_available_message':
+      'هناك إصدار أحدث من التطبيق متاح، يرجى تحديثه الآن.',
+  'current_version_no_longer_works_message':
+      'النسخة التي لديكم لم تعد تعمل، يرجى التحديث.',
+  'update_now': 'حدث الآن',
+  'not_now': 'ليس الآن',
 };

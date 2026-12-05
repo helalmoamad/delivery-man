@@ -1,6 +1,7 @@
 import 'package:delivery_man_app/controllers/OTP/otp_binding.dart';
 import 'package:delivery_man_app/controllers/Orders/orders_bindings.dart';
 import 'package:delivery_man_app/controllers/QR/qr_binding.dart';
+import 'package:delivery_man_app/controllers/StartingSettings/starting_settings_binding.dart';
 import 'package:delivery_man_app/views/Auth/choose_otp_method.dart';
 import 'package:delivery_man_app/views/Auth/insert_number_page.dart';
 import 'package:delivery_man_app/views/Auth/otp_verification_page.dart';
@@ -41,6 +42,7 @@ class AppRoutes {
     GetPage(
       name: Routes.splashPage,
       page: () => const SplashPage(),
+      binding: StartingSettingsBinding(),
     ),
     /////////////////////////
     GetPage(

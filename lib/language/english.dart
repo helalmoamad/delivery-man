@@ -207,5 +207,12 @@ const Map<String, String> en = {
   'phone number or otp is incorrect.': 'phone number or otp is incorrect.',
   'Confirming...': 'Confirming...',
   "Note_should_not_be_empty": "please input unAssign reason first",
-  "Error": "Error"
+  "Error": "Error",
+  'new_update_available': 'New Update Available',
+  'newer_version_available_message':
+      'There is a newer version of app available please update it now.',
+  'current_version_no_longer_works_message':
+      'The version you have no longer works. Please update.',
+  'update_now': 'Update Now',
+  'not_now': 'Not Now',
 };
