@@ -141,6 +141,7 @@ AuthController auth = AuthController();
 SetFcmTokenProvider setFcmTokenProvider = Get.find<SetFcmTokenProvider>();
 List<String> lastFourPageVisited = [];
 late ErrorSender errorSender;
+
 /// The version number the backend compares with `android_min_version` /
 /// `ios_min_version` from `startingSettings`.
 ///
@@ -148,7 +149,7 @@ late ErrorSender errorSender;
 /// in every release:
 ///   - normal release (the user may skip it):      +1         (30 -> 31)
 ///   - breaking release (old builds must stop):    next hundred (0xx -> 100)
-int applicationVersion = 30;
+int applicationVersion = 0;
 
 Future<void> main() async {
   myOrderStatusScrollController = ItemScrollController();
